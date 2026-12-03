@@ -2,6 +2,7 @@
 import gc
 import time
 from pathlib import Path
+from xml.parsers.expat import model
 
 import numpy as np
 import pandas as pd
@@ -201,6 +202,9 @@ def specter_embeddings(
 
     model.set_active_adapters("document")
 
+    print("Active document adapter:", model.active_adapters)
+    assert model.active_adapters is not None
+
     document_embeddings = encode_specter(
         documents,
         model,
@@ -209,6 +213,9 @@ def specter_embeddings(
     )
 
     model.set_active_adapters("query")
+
+    print("Active query adapter:", model.active_adapters)
+    assert model.active_adapters is not None
 
     query_embeddings = encode_specter(
         queries,
